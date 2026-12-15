@@ -19,6 +19,7 @@ Interested in what's happening behind the scenes?
 
 - [Roadmap](Roadmap.MD): What's planned, what's in progress, and what's next.
 - [Tests](Tests.MD): Testing strategy, coverage, and verification.
+- [Agents](agents.md): Instructions for Ai agents and contributors.
 
 ## Short on Time?
 
@@ -28,10 +29,6 @@ They explain what Janus is designed to protect against, where its limits are, an
 
 ## Found Something Wrong?
 
-Found a mistake, have a suggestion, or spotted something that doesn't make sense?
-
-Open an issue.
-
-Just don't include real passwords, vault files, recovery keys, or other sensitive information. GitHub issues are public.
+Open an issue. Please don't paste real passwords, vault files or recovery keys into it. Issues are public.
 
 Peace out :)
