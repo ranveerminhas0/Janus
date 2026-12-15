@@ -1,23 +1,37 @@
-# Janus docs
+# Janus Docs
 
-It's still being built, so these docs describe the plan as much as the code. They'll change.
+Janus is still being built. These docs cover both what exists today and what's planned. Some things will change as development progresses.
 
-## Where to start
+## Where to Start
 
-If you're new, read them in this order:
+New here? Here's the recommended reading order:
 
-1. [Features](features.md): what the app does, what's coming, and what I decided not to build.
-2. [Architecture](Architecture.MD): how the code is split up and the rules between the parts.
-3. [Design](Design.MD): the encryption, the key setup, and why I made the choices I did.
-4. [Flow](Flow.MD): step by step, what happens when you unlock, autofill, change a password and so on.
-5. [Privacy policy](privacy-policy.md): what the app does with your data. Short answer: nothing, because it never leaves the phone.
+1. [Features](features.md): What Janus does, what's planned, and what intentionally isn't being built.
+2. [Architecture](Architecture.MD): How the application is structured and how its components interact.
+3. [Design](Design.MD): Encryption, key management, security decisions, and the reasoning behind them.
+4. [Modules](modules.md): A breakdown of the individual files & modules and their responsibilities.
+5. [Flow](Flow.MD): Step-by-step walkthroughs of core operations, from unlocking the vault to autofill and password management.
+6. [Privacy Policy](privacy-policy.md): What happens to your data, what stays on your device, and what Janus cannot protect you from.
 
-## If you only have two minutes
+## Development
 
-Read the "Threat model" section in Design and the "Things I can't protect you from" section in the privacy policy. They say honestly what the app covers and what it doesn't.
+Interested in what's happening behind the scenes?
 
-## Found a mistake?
+- [Roadmap](Roadmap.MD): What's planned, what's in progress, and what's next.
+- [Tests](Tests.MD): Testing strategy, coverage, and verification.
 
-Open an issue. Please don't paste real passwords, vault files or recovery keys into it. Issues are public.
+## Short on Time?
 
-peace out :)
+Start with the **Threat Model** section in [Design](Design.MD) and the **Things I Can't Protect You From** section in the [Privacy Policy](privacy-policy.md).
+
+They explain what Janus is designed to protect against, where its limits are, and what you should understand before trusting it with your passwords.
+
+## Found Something Wrong?
+
+Found a mistake, have a suggestion, or spotted something that doesn't make sense?
+
+Open an issue.
+
+Just don't include real passwords, vault files, recovery keys, or other sensitive information. GitHub issues are public.
+
+Peace out :)
