@@ -82,7 +82,7 @@ The cost is real: JNI, NDK builds, and C++ memory-safety bugs. So the core stays
 
 - `allowBackup="false"` and empty `dataExtractionRules`. The vault does not go to cloud backup.
 - `FLAG_SECURE` on unlock, entry, and edit screens.
-- Clipboard: copy with the sensitive flag (API 33+), clear after 30 seconds.
+- Clipboard: copy with the sensitive flag (API 33+), clear after 15 seconds.
 - Auto-lock on screen off, on a timeout in the background, and on process death.
 - No core dumps. The core calls `prctl(PR_SET_DUMPABLE, 0)` at startup.
 - Secrets live in `sodium_malloc` memory: locked, guard-paged, zeroed on free.

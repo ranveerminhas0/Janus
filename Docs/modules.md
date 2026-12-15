@@ -16,8 +16,6 @@ Other docs worth having open next to this one: [Architecture](Architecture.MD) f
 - [app: Kotlin and Compose](#app-kotlin-and-compose)
 - [Tests, fuzzing and tools](#tests-fuzzing-and-tools)
 - [Build and CI](#build-and-ci)
-- [Order I'll build things in](#order-ill-build-things-in)
-- [Things I haven't settled](#things-i-havent-settled)
 
 ## The big picture
 
@@ -269,7 +267,7 @@ flowchart TB
 | `password_history.hpp` / `.cpp` | Add, list and prune history. Keeps the last ten per entry by default. |
 | `search.hpp` / `.cpp` | Runs FTS5 queries, plus the tag and favourite filters. |
 | `access_log.hpp` / `.cpp` | `record(event, entry, source)`, `list`, `prune`. The source is the calling package for autofill and empty for in-app actions. Keeps the last 500 events by default. |
-| `reauth_gate.hpp` / `.cpp` | The "ask every time" check. The core says whether an entry needs fresh authentication. Kotlin does the fingerprint prompt, then asks the gate for a short-lived grant (30 seconds) that covers one reveal or fill. |
+| `reauth_gate.hpp` / `.cpp` | The "ask every time" check. The core says whether an entry needs fresh authentication. Kotlin does the fingerprint prompt, then asks the gate for a short-lived grant (15 seconds) that covers one reveal or fill. |
 | `vault_registry.hpp` / `.cpp` | Lists the vaults on the phone for the picker screen. Vault names are stored unencrypted in a small registry file, because the picker has to show them before anything is unlocked. Anyone who wants a private name can call the vault "Vault 2". Phase: v1.x, though v1 uses it with exactly one vault. |
 | `vault_settings.hpp` / `.cpp` | Typed settings stored inside the vault (lock timeout, "ask every time" defaults, clipboard timeout). |
 
@@ -622,9 +620,9 @@ Phase: later, Android 14 and up. The whole package is excluded from the build on
 
 | File | What it does |
 |---|---|
-| `clipboard/ClipboardHelper.kt` | Copies with the sensitive flag (Android 13 and up), and clears after the configured time, 30 seconds by default. Remembers a hash of what it copied. When clearing, it only wipes the clipboard if the contents still match, so it never deletes something the user copied afterwards. |
+| `clipboard/ClipboardHelper.kt` | Copies with the sensitive flag (Android 13 and up), and clears after the configured time, 15 seconds by default. Remembers a hash of what it copied. When clearing, it only wipes the clipboard if the contents still match, so it never deletes something the user copied afterwards. |
 
-A catch: the clear timer lives in the app's process. If Android kills the process inside those 30 seconds, nothing clears it. The fallback is to check on the next launch and clear then. The proper fix is a foreground service, but that adds the `FOREGROUND_SERVICE` permission and the privacy policy says the permission list is two items long. If this turns out to matter in testing, I'll add the service and update the policy first.
+A catch: the clear timer lives in the app's process. If Android kills the process inside those 15 seconds, nothing clears it. The fallback is to check on the next launch and clear then. The proper fix is a foreground service, but that adds the `FOREGROUND_SERVICE` permission and the privacy policy says the permission list is two items long. If this turns out to matter in testing, I'll add the service and update the policy first.
 
 ### backup (file access)
 

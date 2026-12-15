@@ -65,7 +65,7 @@ The app doesn't use the Accessibility service.
 
 ## Clipboard
 
-When you copy a password, it goes onto the Android clipboard, because that's how copying works. The app marks it as sensitive (so Android 13 and newer hide it from clipboard previews) and clears it after 30 seconds. On older Android versions, other apps may be able to read the clipboard while the password is on it. Autofill avoids this problem, so use it where you can.
+When you copy a password, it goes onto the Android clipboard, because that's how copying works. The app marks it as sensitive (so Android 13 and newer hide it from clipboard previews) and clears it after 15 seconds. On older Android versions, other apps may be able to read the clipboard while the password is on it. Autofill avoids this problem, so use it where you can.
 
 ## Biometrics
 

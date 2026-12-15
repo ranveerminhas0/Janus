@@ -16,7 +16,7 @@ Nothing fancy here. If these are weak, the rest doesn't matter.
 - Master password, biometric unlock and a recovery key, as described in `DESIGN.md`.
 - Autofill that matches on website domain, or on app package plus signing certificate. No match, no fill. Keyboard suggestions work too, on Android 11 and up.
 - Password generator with two modes: random characters, and word-based passphrases. Length and character rules are adjustable.
-- Auto-lock on screen off and after a timeout, clipboard cleared after 30 seconds, screenshots blocked on sensitive screens.
+- Auto-lock on screen off and after a timeout, clipboard cleared after 15 seconds, screenshots blocked on sensitive screens.
 - Import from Bitwarden JSON, KeePass CSV and generic CSV, using the system file picker. The app never asks for storage permission.
 - Encrypted backup file you can save anywhere the file picker allows. It restores on a new phone with a passphrase you choose.
 - Change master password without re-encrypting the vault.
